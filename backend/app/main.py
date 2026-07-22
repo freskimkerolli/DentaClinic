@@ -5,7 +5,7 @@ import logging
 
 from .core.config import settings
 from .database import engine, Base
-from .models import User, Patient, Doctor, Appointment, MedicalRecord, Notification
+from .models import User, Patient, Doctor, Appointment, MedicalRecord, Notification, CallSession
 from .routers import auth, patients, doctors, appointments, medical_records, ai_assistant, calls
 from .services.scheduler_service import start_scheduler, stop_scheduler
 

@@ -5,12 +5,11 @@ from typing import List, Optional
 from datetime import datetime, date, timedelta
 from ..database import get_db
 from ..models.appointment import Appointment, AppointmentStatus
-from ..models.patient import Patient
-from ..models.doctor import Doctor
 from ..schemas.appointment import AppointmentCreate, AppointmentUpdate, AppointmentResponse
 from .auth import get_current_user
 from ..models.user import User
 from ..services import notification_service
+from ..services import appointment_service
 
 router = APIRouter(prefix="/appointments", tags=["appointments"])
 
@@ -73,26 +72,24 @@ def get_appointment(appointment_id: int, db: Session = Depends(get_db), _: User 
 async def create_appointment(
     data: AppointmentCreate, db: Session = Depends(get_db), _: User = Depends(get_current_user)
 ):
-    patient = db.query(Patient).filter(Patient.id == data.patient_id).first()
-    if not patient:
-        raise HTTPException(status_code=404, detail="Pacienti nuk u gjet")
+    try:
+        appointment = appointment_service.create_appointment_record(
+            db,
+            patient_id=data.patient_id,
+            doctor_id=data.doctor_id,
+            appointment_datetime=data.appointment_datetime,
+            appointment_type=data.appointment_type,
+            reason=data.reason,
+            duration_minutes=data.duration_minutes,
+            notes=data.notes,
+        )
+    except ValueError as e:
+        msg = str(e)
+        status_code = 404 if "nuk u gjet" in msg else 400
+        raise HTTPException(status_code=status_code, detail=msg)
 
-    doctor = db.query(Doctor).filter(Doctor.id == data.doctor_id).first()
-    if not doctor:
-        raise HTTPException(status_code=404, detail="Mjeku nuk u gjet")
-
-    conflict = db.query(Appointment).filter(
-        Appointment.doctor_id == data.doctor_id,
-        Appointment.appointment_datetime == data.appointment_datetime,
-        Appointment.status.notin_([AppointmentStatus.cancelled]),
-    ).first()
-    if conflict:
-        raise HTTPException(status_code=400, detail="Mjeku ka një termin tjetër në këtë orë")
-
-    appointment = Appointment(**data.model_dump())
-    db.add(appointment)
-    db.commit()
-    db.refresh(appointment)
+    doctor = appointment.doctor
+    patient = appointment.patient
 
     if patient.email:
         try:

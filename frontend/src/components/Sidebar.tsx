@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Users, Calendar, FileText, UserCheck,
-  MessageSquare, Settings, X, Stethoscope
+  MessageSquare, Settings, X, Stethoscope, Phone
 } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -12,6 +12,7 @@ const nav = [
   { to: '/doctors', icon: UserCheck, label: 'Mjekët' },
   { to: '/history', icon: FileText, label: 'Historia' },
   { to: '/ai', icon: MessageSquare, label: 'AI Asistenti' },
+  { to: '/calls', icon: Phone, label: 'Thirrjet AI' },
 ];
 
 interface Props {

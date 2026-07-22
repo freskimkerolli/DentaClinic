@@ -88,3 +88,8 @@ export const callsApi = {
       params: phoneOverride ? { phone_override: phoneOverride } : {},
     }),
 };
+
+export const callSessionsApi = {
+  list: () => api.get('/calls/sessions'),
+  get: (id: number) => api.get(`/calls/sessions/${id}`),
+};

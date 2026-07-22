@@ -10,6 +10,7 @@ import Appointments from './pages/Appointments';
 import Doctors from './pages/Doctors';
 import History from './pages/History';
 import AIAssistant from './pages/AIAssistant';
+import Calls from './pages/Calls';
 import Settings from './pages/Settings';
 import { isAuthenticated } from './services/auth';
 
@@ -46,6 +47,7 @@ export default function App() {
             <Route path="doctors" element={<Doctors />} />
             <Route path="history" element={<History />} />
             <Route path="ai" element={<AIAssistant />} />
+            <Route path="calls" element={<Calls />} />
             <Route path="settings" element={<Settings />} />
           </Route>
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

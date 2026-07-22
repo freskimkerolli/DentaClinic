@@ -106,3 +106,23 @@ export interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
 }
+
+export type CallSessionStatus = 'in_progress' | 'completed' | 'escalated' | 'failed';
+
+export interface CallTranscriptTurn {
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+}
+
+export interface CallSession {
+  id: number;
+  call_sid: string;
+  phone_number: string;
+  patient_id?: number;
+  patient_name?: string;
+  status: CallSessionStatus;
+  turns: number;
+  created_appointment_id?: number;
+  created_at: string;
+  transcript?: CallTranscriptTurn[];
+}
