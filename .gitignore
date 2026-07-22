@@ -1,0 +1,25 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Environment / secrets
+backend/.env
+
+# Database
+backend/klinika.db
+*.db
+
+# Generated audio (TTS cache)
+backend/audio_cache/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
